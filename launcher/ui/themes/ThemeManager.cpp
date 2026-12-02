@@ -314,19 +314,15 @@ void ThemeManager::initializeCatPacks()
 {
     QList<std::pair<QString, QString>> defaultCats{ { "kitteh", QObject::tr("Background Cat (from MultiMC)") },
                                                     { "rory", QObject::tr("Rory ID 11 (drawn by Ashtaka)") },
-                                                    { "rory-flat", QObject::tr("Rory ID 11 (flat edition, drawn by Ashtaka)") },
-                                                    { "teawie", QObject::tr("Teawie (drawn by SympathyTea)") } };
+                                                    { "rory-flat", QObject::tr("Rory ID 11 (flat edition, drawn by Ashtaka)") } };
     for (auto [id, name] : defaultCats) {
         addCatPack(std::unique_ptr<CatPack>(new BasicCatPack(id, name)));
     }
 
-    QList<std::pair<QString, QString>> freesmCats{ { "typescript", QObject::tr("You should have used Typescript") },
-                                                   { "miside-screenshot", QObject::tr("MiSide Screenshot") },
-                                                   { "maxwell-christmas-gif", QObject::tr("Maxwell Christmas Cat") },
-                                                   { "konata-gif", QObject::tr("Low-poly Konata") },
-                                                   { "cucumbers", QObject::tr("Cucumbers") } };
-    for (const auto& [id, name] : freesmCats) {
-        addCatPack(std::make_unique<FreesmCatPack>(id, name));
+    QList<std::pair<QString, QString>> snowmcCats{ { "learn-cpp", QObject::tr("Learn C++!") },
+                                                   { "linux-son", QObject::tr("Linux Son") } };
+    for (auto [id, name] : snowmcCats) {
+        addCatPack(std::unique_ptr<CatPack>(new BasicCatPack(id, name)));
     }
 
     if (!m_catPacksFolder.mkpath("."))

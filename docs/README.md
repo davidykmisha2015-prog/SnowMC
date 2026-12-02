@@ -1,137 +1,54 @@
 <div align="center">
 
-<img width="160" height="160" align="center" src="./favicon.webp" alt="Favicon">
+<img width="160" height="160" align="center" src="./favicon.webp" alt="SnowMC Logo">
 
 <h1>
-<a style="color:#f5c2e7" href="https://freesmlauncher.org/">Freesm Launcher</a>
+<a style="color:#7dcfff" href="https://github.com/davidykmisha2015-prog/SnowMC">SnowMC</a>
 </h1>
 
-A Prism Launcher fork that **removes offline account restrictions**, adds custom auth server support, and provides more customization
+A clean, fast, native **C++/Qt6** fork of Prism Launcher with offline account support, custom authentication servers, and winter-themed customization.
 
-This fork is **not** endorsed by Prism Launcher
+This project is **not** endorsed by or affiliated with Prism Launcher.
 
 Based on Prism Launcher **11.1.1**
 
-<p align="center">
-<strong>English</strong> | <a style="color:#f5c2e7" href="./README_ru.md">Русский</a>
-</p>
-
 <div>
 
-[![GitHub Repo stars](https://img.shields.io/github/stars/freesmteam/freesmlauncher?label=Stars&style=for-the-badge&color=%23f5c2e7&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGQ9Im0zNTQtMjQ3IDEyNi03NiAxMjYgNzctMzMtMTQ0IDExMS05Ni0xNDYtMTMtNTgtMTM2LTU4IDEzNS0xNDYgMTMgMTExIDk3LTMzIDE0M1pNMjMzLTgwbDY1LTI4MUw4MC01NTBsMjg4LTI1IDExMi0yNjUgMTEyIDI2NSAyODggMjUtMjE4IDE4OSA2NSAyODEtMjQ3LTE0OUwyMzMtODBabTI0Ny0zNTBaIiBzdHlsZT0iZmlsbDogcmdiKDI0NSwgMTk0LCAyMzEpOyIvPgo8L3N2Zz4%3D)](https://github.com/freesmteam/freesmlauncher/stargazers)
-![DRM Free Badge](https://img.shields.io/badge/drm-free-%23f5c2e7?style=for-the-badge)
-![Garnix Badge](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgarnix.io%2Fapi%2Fbadges%2FFreesmTeam%2FFreesmLauncher&query=%24.message&style=for-the-badge&label=%20&color=white&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NnB0IiBoZWlnaHQ9Ijk2cHQiIHZpZXdCb3g9IjAgMCAzNCAzNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zMyAxSDFWMzNIMzNWMVoiIGZpbGw9IndoaXRlIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgLz48cGF0aCBkPSJNMzIuOTkzNyAxNi45OTcxSDE3LjAwMzJWMjQuNzgyNCIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIC8%2BPC9zdmc%2B)
+[![GitHub Stars](https://img.shields.io/github/stars/davidykmisha2015-prog/SnowMC?label=Stars&style=for-the-badge&color=%237dcfff)](https://github.com/davidykmisha2015-prog/SnowMC/stargazers)
+![DRM Free Badge](https://img.shields.io/badge/drm-free-%237dcfff?style=for-the-badge)
+[![GitHub License](https://img.shields.io/github/license/davidykmisha2015-prog/SnowMC?style=for-the-badge&color=%237dcfff)](https://github.com/davidykmisha2015-prog/SnowMC/blob/develop/LICENSE)
 
 </div>
 
 </div>
-
-## Screenshots
-
-<details>
-  <summary>Show</summary>
-
-  <div align="center">
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
-      <img src="assets/screenshots/home/base.webp" alt="Dark theme dashboard" width="512" />
-      <img src="assets/screenshots/home/opacity.webp" alt="Dashboard with opacity" width="512" />
-      <img src="assets/screenshots/home/mita.webp" alt="Mita catpack" width="512" />
-      <img src="assets/screenshots/home/maxwell.webp" alt="Maxwell catpack" width="512" />
-      <img src="assets/screenshots/settings/accounts.webp" alt="Accounts settings" width="512" />
-      <img src="assets/screenshots/instance/add.webp" alt="Add instance" width="512" />
-      <img src="assets/screenshots/instance/settings.webp" alt="Instance settings" width="512" />
-      <img src="assets/screenshots/settings/theme.webp" alt="Theme settings" width="512" />
-    </div>
-  </div>
-
-</details>
 
 ## Features
 
-- Offline mode doesn't require signing in with a Microsoft account anymore
-- [Ely.by](https://ely.by/) can be used as an account auth option, providing a seamless integration with Minecraft. You will see your Minecraft skin anywhere without any mods or plugins
-- Custom authentication server support
-- Polished, minimalist dark and light themes based on a [Fluent-Dark](https://github.com/PrismLauncher/Themes/tree/main/themes/Fluent-Dark) theme with [catppuccin](https://catppuccin.com/)/[rosé pine](https://rosepinetheme.com/) colors and [Microsoft Fluent](https://fluent2.microsoft.design/iconography) icons
-- Animated GIF cat packs with image cropping support
-- In-game screenshots copying to the buffer history without any mods support
-- Animated snow effect for those who love... snow?
-- Random username and instance icon selection with ultra-super-advanced and cryptographically secure, absolutely random number generator based on the [lavarand](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
-- FLOSS
-- ...all the Prism Launcher's features
-
-## Comparison
-
-| Feature                                  | Freesm Launcher | Shattered Prism | HMCL | Fjord   | PollyMC       | PineconeMC    | UltimMC | Prism-Cracked | Prism Launcher |
-| ---------------------------------------- | --------------- | --------------- | ---- | ------- | ------------- | ------------- | ------- | ------------- | -------------- |
-| Offline Mode without a Microsoft account | ✅              | ✅              | ✅   | ❌      | ✅            | ✅            | ✅      | ✅            | ❌             |
-| FTB packs                                | ✅              | ✅              | ❌   | ✅      | ✅            | ✅            | ❌      | ✅            | ✅             |
-| Ely.by support                           | ✅              | 🟨¹             | 🟨¹  | 🟨¹     | 🟨¹           | ✅            | 🟨¹     | ❌            | ❌             |
-| Authlib-injector support                 | ✅              | ✅              | ✅   | ✅      | ✅            | ✅            | ❌²     | ❌²           | ❌²            |
-| Animated Cat Packs & Cropping            | ✅              | ❌              | ❌   | ❌      | ❌            | ❌            | ❌      | ❌            | ❌             |
-| Screenshots saving to the buffer history | ✅              | ❌              | ❌   | ❌      | ❌            | ❌            | ❌      | ❌            | ❌             |
-| Fork                                     | PrismLauncher   | FjordLauncher   | ❌   | PollyMC | PrismLauncher | PrismLauncher | MultiMC | PrismLauncher | PolyMC         |
-
-¹ doesn't use official Ely.by authlib patches
-
-² you can still change a `javaagent` JVM argument to use your `authlib-injector` jar file as an auth server
+- **Unrestricted Offline Mode:** Play Minecraft offline without requiring a Microsoft account.
+- **Custom Auth & Ely.by Support:** Seamless integration with [Ely.by](https://ely.by/) and custom `authlib-injector` authentication servers so skins work out of the box without extra mods.
+- **Native Performance:** Written in **C++20 and Qt6** — launches instantaneously with minimal RAM overhead compared to Electron-based launchers.
+- **Clean Default UI:** Starts with clean system themes and Microsoft Fluent icons out of the box, with optional dark/light themes available in settings.
+- **Winter & Fun Extras:** Built-in animated snow effect and customizable animated GIF cat packs with image cropping support.
+- **Clipboard Screenshots:** Automatic copying of in-game screenshots directly to your clipboard history without needing mods.
+- **Full Prism Launcher Ecosystem:** Direct instance management, modpack and mod downloads from **Modrinth** and **CurseForge**, automatic Java management, and official Prism metadata stability.
 
 ## Installation
 
-### Stable Releases
+### Releases & Development Builds
 
-Download Freesm Launcher from our [official website](https://freesmlauncher.org/) or the [GitHub Releases](https://github.com/FreesmTeam/FreesmLauncher/releases) page. Packages are available for **Linux, Windows, and macOS**.
+Prebuilt binaries for **Windows** (and other supported platforms) are available via:
 
-Freesm Launcher also has a [Flake](https://github.com/FreesmTeam/FreesmLauncher/tree/develop/nix) for NixOS users.
+- **[GitHub Releases](https://github.com/davidykmisha2015-prog/SnowMC/releases)** — packaged builds ready to extract and run (`SnowMC.exe`).
+- **[GitHub Actions](https://github.com/davidykmisha2015-prog/SnowMC/actions)** — latest automated CI builds directly from the `develop` branch.
 
-### Development builds
-
-Please understand that these builds are not intended for most users. There may be bugs and other instabilities. You have been warned.
-
-There are development builds available through:
-
-- [GitHub Actions](https://github.com/FreesmTeam/FreesmLauncher/actions) (includes builds from pull requests opened by contributors).
-- [nightly.link](https://nightly.link/FreesmTeam/FreesmLauncher/workflows/trigger_builds/develop) (this will always point only to the latest version of the `develop` branch).
-
-These builds contain debug information in the binaries, so their file sizes are relatively larger. Prebuilt Development builds are provided for **Linux, Windows, and macOS**.
-
-## Community & Support
-
-If you found a bug or want to suggest a feature, please open an issue in [GitHub Issues](https://github.com/FreesmTeam/FreesmLauncher/issues). Pull requests and contributions (code, docs, translations) are welcome!
-
-### Discord
-
-[![Discord server](https://discordapp.com/api/guilds/1332079164341354506/widget.png?style=banner3)](https://freesmlauncher.org/discord)
-
-### Telegram
-
-[![Telegram News Group](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffreesmlauncher.org%2Fapi%2Fbadges%2Ftelegram&query=%24.news&suffix=%20members&style=for-the-badge&label=News%20group&color=%23f5c2e7)](https://freesmlauncher.org/telegram)
-[![Telegram Support Chat](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffreesmlauncher.org%2Fapi%2Fbadges%2Ftelegram&query=%24.support&suffix=%20members&style=for-the-badge&label=Support&color=%23f5c2e7)](https://t.me/freesmsupport)
-
-### Subreddit
-
-[![r/FreesmLauncher](https://img.shields.io/reddit/subreddit-subscribers/freesmlauncher?style=for-the-badge&logo=reddit)](https://freesmlauncher.org/reddit)
-
-## Translations
-
-Freesm Launcher uses Prism Launcher's translations at the moment.
-
-The translation effort for Prism Launcher is hosted on Weblate, and information about translating Prism Launcher is available at https://github.com/PrismLauncher/Translations.
-
-<!-- Freesm Launcher supports community translations via [Weblate](https://hosted.weblate.org/projects/freesmlauncher/). Help us translate or improve existing translations by visiting our [Weblate page](https://hosted.weblate.org/projects/freesmlauncher/) or our [GitHub Translations guide](https://github.com/FreesmTeam/Translations). -->
+> **Portable Mode:** Create an empty `portable.txt` file next to `SnowMC.exe` to store all instances, accounts, and settings inside the launcher folder.
 
 ## Building from Source
 
-To build Freesm Launcher yourself, see the [Prism Launcher build instructions](https://prismlauncher.org/wiki/development/build-instructions/) (Freesm uses the Garnix build system).
+SnowMC uses **CMake (3.25+)**, **C++20**, and **Qt 6.8+**. To compile it locally, follow the standard [Prism Launcher build instructions](https://prismlauncher.org/wiki/development/build-instructions/):
 
-## Other
-
-<ul>
-  <li>We <strong>ARE NOT</strong> related to the <a href="https://prismlauncher.org">Prism Launcher</a> team.</li>
-  <li>We <strong>ARE NOT</strong> collecting your information. Don't trust us? Check it yourself.</li>
-  <li>We <strong>ARE</strong> providing <em>the</em> way to play Minecraft for free.</li>
-  <li>We <strong>ARE</strong> open to any contributions.</li>
-</ul>
-
-## License
-
-[![GitHub](https://img.shields.io/github/license/freesmteam/freesmlauncher?style=for-the-badge)](https://github.com/freesmteam/freesmlauncher/blob/main/LICENSE)
+```bash
+git clone [https://github.com/davidykmisha2015-prog/SnowMC.git](https://github.com/davidykmisha2015-prog/SnowMC.git)
+cd SnowMC
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build

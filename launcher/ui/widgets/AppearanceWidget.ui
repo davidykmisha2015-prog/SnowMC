@@ -113,10 +113,10 @@
         <item row="3" column="3">
          <widget class="QPushButton" name="snowMcActionButton">
           <property name="toolTip">
-           <string>Open SnowMC panel or settings.</string>
+           <string>Browse and download themes for SnowMC.</string>
           </property>
           <property name="text">
-           <string>SnowMC</string>
+           <string>Open Theme Store</string>
           </property>
          </widget>
         </item>

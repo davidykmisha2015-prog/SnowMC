@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SnowMC — Лаунчер для Minecraft</title>
+  <title>SnowMC — Форк FreesmLauncher із завантаженням тем</title>
+  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/davidykmisha2015-prog/SnowMC/develop/program_info/org.snowmc.SnowMC.svg" />
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
+      --bg: #090c10;
+      --surface: #11161d;
+      --surface-hover: #161d26;
+      --border: #212832;
+      --border-hover: #384454;
+      --text: #f0f6fc;
       --muted: #8b949e;
       --accent: #58a6ff;
-      --btn-bg: #238636;
-      --btn-hover: #2ea043;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --btn-primary: #238636;
+      --btn-primary-hover: #2ea043;
     }
 
     * {
@@ -23,35 +27,109 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 48px 20px;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
+      padding: 64px 24px 48px;
     }
 
-    header {
+    /* Навігація */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 32px;
-      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Головний блок */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 64px;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
 
     .subtitle {
-      font-size: 1.1rem;
+      font-size: 1.125rem;
       color: var(--muted);
-      margin-bottom: 24px;
+      max-width: 620px;
+      margin-bottom: 28px;
     }
 
     .actions {
@@ -61,74 +139,138 @@
     }
 
     .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
       font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--surface);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover {
-      border-color: var(--muted);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
     }
 
     .btn-primary {
-      background: var(--btn-bg);
-      border-color: rgba(240, 246, 252, 0.1);
+      background: var(--btn-primary);
+      border-color: rgba(255, 255, 255, 0.1);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--btn-hover);
+      background: var(--btn-primary-hover);
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
+    /* Секції */
     section {
-      margin-bottom: 40px;
+      margin-bottom: 56px;
     }
 
     h2 {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
-      font-weight: 600;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
     }
 
-    .features {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 22px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
     }
 
     .card h3 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       margin-bottom: 8px;
+      font-weight: 600;
     }
 
     .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Кроки встановлення */
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .step:not(:last-child) {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
       font-size: 0.9rem;
       color: var(--muted);
     }
 
-    ol {
-      padding-left: 20px;
-      color: var(--muted);
-    }
-
-    ol li {
-      margin-bottom: 8px;
-    }
-
-    ol li strong {
+    code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
       color: var(--text);
     }
 
@@ -140,62 +282,109 @@
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     footer a {
-      color: var(--accent);
+      color: var(--muted);
       text-decoration: none;
     }
 
     footer a:hover {
-      text-decoration: underline;
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>SnowMC</h1>
+    <nav>
+      <a href="#" class="brand">
+        <img src="https://raw.githubusercontent.com/davidykmisha2015-prog/SnowMC/develop/program_info/org.snowmc.SnowMC.svg" alt="SnowMC Logo" />
+        <span>SnowMC</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Можливості</a>
+        <a href="#install">Встановлення</a>
+        <a href="https://github.com/davidykmisha2015-prog/SnowMC" target="_blank">GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-header">
+        <img
+          class="hero-logo"
+          src="https://raw.githubusercontent.com/davidykmisha2015-prog/SnowMC/develop/program_info/org.snowmc.SnowMC.svg"
+          alt="Логотип SnowMC"
+        />
+        <div>
+          <span class="badge">Форк FreesmLauncher</span>
+          <h1>SnowMC</h1>
+        </div>
+      </div>
       <p class="subtitle">
-        Мінімалістичний лаунчер для Minecraft на базі Prism Launcher із вбудованим лобі, пошуком матчів та автосинхронізацією збірок.
+        Зручний лаунчер для Minecraft на базі FreesmLauncher із вбудованою можливістю завантажувати та встановлювати теми оформлення прямо з інтерфейсу програми.
       </p>
       <div class="actions">
-        <a href="https://github.com/YOUR_USERNAME/SnowMC/releases" class="btn btn-primary">Завантажити для Windows</a>
-        <a href="https://github.com/YOUR_USERNAME/SnowMC" class="btn">Вихідний код (GitHub)</a>
+        <a href="https://github.com/davidykmisha2015-prog/SnowMC/actions" class="btn btn-primary">
+          Завантажити збірку (Windows)
+        </a>
+        <a href="https://github.com/davidykmisha2015-prog/SnowMC" class="btn">
+          Вихідний код на GitHub
+        </a>
       </div>
     </header>
 
-    <section>
-      <h2>Основні можливості</h2>
-      <div class="features">
+    <section id="features">
+      <h2>Що всередині</h2>
+      <div class="grid">
         <div class="card">
-          <h3>Вбудоване лобі</h3>
-          <p>Швидке підключення до гри без ручного введення IP-адрес та зайвих налаштувань мережі.</p>
+          <span class="card-tag">Кастомізація</span>
+          <h3>Теми в один клік</h3>
+          <p>Завантажуйте та застосовуйте нові теми прямо у вкладці налаштувань зовнішнього вигляду без ручного перекидання архівів у папки.</p>
         </div>
         <div class="card">
-          <h3>Синхронізація модів</h3>
-          <p>Автоматичне розгортання та оновлення збірок (зокрема TaCZ) перед запуском клієнта.</p>
+          <span class="card-tag">База</span>
+          <h3>На основі FreesmLauncher</h3>
+          <p>Збережено всю стабільність, роботу зі збірками модів та зручне керування версіями гри від оригінального лаунчера.</p>
         </div>
         <div class="card">
-          <h3>Нативна швидкість</h3>
-          <p>Написаний на C++ та Qt6 — мінімальне споживання оперативної пам'яті у фоні.</p>
+          <span class="card-tag">Продуктивність</span>
+          <h3>Чистий C++ та Qt6</h3>
+          <p>Нативний інтерфейс без важких веб-рушіїв — лаунчер миттєво запускається та майже не витрачає оперативну пам'ять.</p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Як почати</h2>
-      <ol>
-        <li><strong>Завантажте архів</strong> зі сторінки релізів або актуальної збірки Windows-MSVC.</li>
-        <li><strong>Розпакуйте файли</strong> у зручну папку та запустіть <code>SnowMC.exe</code>.</li>
-        <li><strong>Оберіть профіль</strong> та підключайтеся до лобі в один клік.</li>
-      </ol>
+    <section id="install">
+      <h2>Як встановити</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Завантажте актуальний білд</h4>
+            <p>Перейдіть у вкладку Actions (або Releases) репозиторію та скачайте архів <code>Windows-MSVC</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Розпакуйте та запустіть</h4>
+            <p>Витягніть файли в окрему папку на диску та відкрийте <code>SnowMC.exe</code>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Оберіть тему</h4>
+            <p>Відкрийте налаштування зовнішнього вигляду та натисніть кнопку <code>SnowMC</code>, щоб завантажити потрібне оформлення.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer>
-      <span>SnowMC • Ліцензія GPL-3.0</span>
-      <span><a href="https://github.com/YOUR_USERNAME/SnowMC/issues">Повідомити про помилку</a></span>
+      <span>SnowMC • Відкритий код під ліцензією GPL-3.0</span>
+      <span><a href="https://github.com/davidykmisha2015-prog/SnowMC/issues">Повідомити про баг</a></span>
     </footer>
   </div>
 </body>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnowMC — Лаунчер для Minecraft</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --btn-bg: #238636;
+      --btn-hover: #2ea043;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 48px 20px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      border-color: rgba(240, 246, 252, 0.1);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-hover);
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    ol {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    ol li {
+      margin-bottom: 8px;
+    }
+
+    ol li strong {
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SnowMC</h1>
+      <p class="subtitle">
+        Мінімалістичний лаунчер для Minecraft на базі Prism Launcher із вбудованим лобі, пошуком матчів та автосинхронізацією збірок.
+      </p>
+      <div class="actions">
+        <a href="https://github.com/YOUR_USERNAME/SnowMC/releases" class="btn btn-primary">Завантажити для Windows</a>
+        <a href="https://github.com/YOUR_USERNAME/SnowMC" class="btn">Вихідний код (GitHub)</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Основні можливості</h2>
+      <div class="features">
+        <div class="card">
+          <h3>Вбудоване лобі</h3>
+          <p>Швидке підключення до гри без ручного введення IP-адрес та зайвих налаштувань мережі.</p>
+        </div>
+        <div class="card">
+          <h3>Синхронізація модів</h3>
+          <p>Автоматичне розгортання та оновлення збірок (зокрема TaCZ) перед запуском клієнта.</p>
+        </div>
+        <div class="card">
+          <h3>Нативна швидкість</h3>
+          <p>Написаний на C++ та Qt6 — мінімальне споживання оперативної пам'яті у фоні.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Як почати</h2>
+      <ol>
+        <li><strong>Завантажте архів</strong> зі сторінки релізів або актуальної збірки Windows-MSVC.</li>
+        <li><strong>Розпакуйте файли</strong> у зручну папку та запустіть <code>SnowMC.exe</code>.</li>
+        <li><strong>Оберіть профіль</strong> та підключайтеся до лобі в один клік.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>SnowMC • Ліцензія GPL-3.0</span>
+      <span><a href="https://github.com/YOUR_USERNAME/SnowMC/issues">Повідомити про помилку</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -14,6 +14,6 @@
         <file alias="rory-flat-bday">rory-flat-bday.png</file>
         <file alias="rory-flat-spooky">rory-flat-spooky.png</file>
         <file alias="learn-cpp">learn-cpp.png</file>
-        <file alias="linux-son">LinuxSon.jpg</file>
+        <file alias=":Linux-son">LinuxSon.jpg</file>
     </qresource>
 </RCC>

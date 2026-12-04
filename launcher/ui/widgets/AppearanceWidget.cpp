@@ -40,6 +40,8 @@
 #include <QGraphicsOpacityEffect>
 #include <QMessageBox>
 
+#include "ThemeStoreDialog.h"
+
 #include <DesktopServices.h>
 #include <QGraphicsOpacityEffect>
 #include "BuildConfig.h"
@@ -90,7 +92,10 @@ AppearanceWidget::AppearanceWidget(bool themesOnly, QWidget* parent)
             [] { DesktopServices::openPath(APPLICATION->themeManager()->getCatPacksFolder().path()); });
     connect(m_ui->reloadThemesButton, &QPushButton::pressed, this, &AppearanceWidget::loadThemeSettings);
     connect(m_ui->snowMcActionButton, &QPushButton::clicked, this, [this] {
-            QMessageBox::information(this, tr("SnowMC"), tr("SnowMC button works!"));
+            ThemeStoreDialog dialog(this);
+            connect(&dialog, &ThemeStoreDialog::themeInstalled, this, &AppearanceWidget::loadThemeSettings);
+            dialog.exec();
+});
 });
 }
 
